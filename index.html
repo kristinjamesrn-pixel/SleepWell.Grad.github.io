@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SleepWell | Intelligent Sleep Apnea Management Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            color: #1a1a1a;
+            overflow-x: hidden;
+            background: #fefefe;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 3px solid #1a1a1a;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #1a1a1a;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #ff6b6b;
+            bottom: -5px;
+            left: 0;
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .cta-button {
+            background: #1a1a1a;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: 3px solid #1a1a1a;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            box-shadow: 4px 4px 0 #ff6b6b;
+        }
+
+        .cta-button:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 #ff6b6b;
+        }
+
+        .hero {
+            margin-top: 80px;
+            min-height: 85vh;
+            background: #fff4e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 5%;
+            border-bottom: 3px solid #1a1a1a;
+        }
+
+        .floating-shape {
+            position: absolute;
+            opacity: 0.7;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .shape1 {
+            top: 10%;
+            left: 5%;
+            font-size: 4rem;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            top: 60%;
+            right: 10%;
+            font-size: 5rem;
+            animation-delay: 2s;
+        }
+
+        .shape3 {
+            bottom: 15%;
+            left: 15%;
+            font-size: 3rem;
+            animation-delay: 4s;
+        }
+
+        .shape4 {
+            top: 30%;
+            right: 20%;
+            font-size: 3.5rem;
+            animation-delay: 6s;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg); 
+            }
+            25% { 
+                transform: translateY(-20px) rotate(5deg); 
+            }
+            75% { 
+                transform: translateY(20px) rotate(-5deg); 
+            }
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        .highlight {
+            background: #ff6b6b;
+            color: white;
+            padding: 0 15px;
+            display: inline-block;
+            transform: rotate(-1deg);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+            background: white;
+            padding: 1.5rem 2rem;
+            border: 3px solid #1a1a1a;
+            box-shadow: 5px 5px 0 #4ecdc4;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            display: block;
+            color: #1a1a1a;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 900;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 15px;
+            background: #ffd93d;
+            bottom: 5px;
+            left: 0;
+            z-index: -1;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border: 3px solid #1a1a1a;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: #ff6b6b;
+            z-index: -1;
+            transform: rotate(1deg);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:nth-child(even)::before {
+            background: #4ecdc4;
+            transform: rotate(-1deg);
+        }
+
+        .feature-card:nth-child(3n)::before {
+            background: #ffd93d;
+        }
+
+        .feature-card:hover {
+            transform: translate(-3px, -3px);
+        }
+
+        .feature-card:hover::before {
+            transform: rotate(0deg);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .problem-solution {
+            background: #e8f4f8;
+            padding: 5rem 5%;
+            border-top: 3px solid #1a1a1a;
+            border-bottom: 3px solid #1a1a1a;
+        }
+
+        .ps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .ps-card {
+            background: white;
+            padding: 2.5rem;
+            border: 3px solid #1a1a1a;
+            position: relative;
+        }
+
+        .ps-card:first-child {
+            box-shadow: 6px 6px 0 #ff6b6b;
+        }
+
+        .ps-card:last-child {
+            box-shadow: 6px 6px 0 #4ecdc4;
+        }
+
+        .ps-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+        }
+
+        .ps-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ps-card li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .ps-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            font-weight: 900;
+            font-size: 1.3rem;
+        }
+
+        .ps-card:first-child li::before {
+            content: '✗';
+            color: #ff6b6b;
+        }
+
+        .ps-card:last-child li::before {
+            content: '✓';
+            color: #4ecdc4;
+        }
+
+        .stakeholders {
+            padding: 5rem 5%;
+        }
+
+        .stakeholder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stakeholder-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border: 3px solid #1a1a1a;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .stakeholder-card:nth-child(1) {
+            box-shadow: 5px 5px 0 #ff6b6b;
+        }
+
+        .stakeholder-card:nth-child(2) {
+            box-shadow: 5px 5px 0 #4ecdc4;
+        }
+
+        .stakeholder-card:nth-child(3) {
+            box-shadow: 5px 5px 0 #ffd93d;
+        }
+
+        .stakeholder-card:nth-child(4) {
+            box-shadow: 5px 5px 0 #a29bfe;
+        }
+
+        .stakeholder-card:hover {
+            transform: translate(-3px, -3px);
+        }
+
+        .stakeholder-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .stakeholder-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+        }
+
+        .partnerships {
+            background: #1a1a1a;
+            padding: 5rem 5%;
+            color: white;
+            border-top: 3px solid #1a1a1a;
+        }
+
+        .partnerships h2 {
+            color: white;
+        }
+
+        .partnerships h2::after {
+            background: #ff6b6b;
+        }
+
+        .partnership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .partnership-card {
+            background: white;
+            color: #1a1a1a;
+            padding: 2rem;
+            border: 3px solid white;
+            position: relative;
+        }
+
+        .partnership-card:nth-child(odd) {
+            box-shadow: 5px 5px 0 #ff6b6b;
+        }
+
+        .partnership-card:nth-child(even) {
+            box-shadow: 5px 5px 0 #4ecdc4;
+        }
+
+        .partnership-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+        }
+
+        .partnership-card p {
+            line-height: 1.7;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 5rem 5%;
+            background: #fff4e6;
+            border-top: 3px solid #1a1a1a;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '★';
+            position: absolute;
+            top: 2rem;
+            left: 10%;
+            font-size: 3rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .cta-section::after {
+            content: '★';
+            position: absolute;
+            bottom: 2rem;
+            right: 10%;
+            font-size: 3rem;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 3px solid white;
+        }
+
+        footer p {
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .ps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="logo">SLEEPWELL</div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#stakeholders">Who Benefits</a></li>
+            <li><a href="#partnerships">Partners</a></li>
+        </ul>
+        <a href="#contact" class="cta-button">Demo</a>
+    </nav>
+
+    <section class="hero">
+        <div class="floating-shape shape1">💤</div>
+        <div class="floating-shape shape2">🌙</div>
+        <div class="floating-shape shape3">💙</div>
+        <div class="floating-shape shape4">⭐</div>
+        
+        <div class="hero-content">
+            <h1>Sleep Apnea Management, <span class="highlight">Reimagined</span></h1>
+            <p>An intelligent mHealth platform combining IoT monitoring, machine learning analytics, and personalized engagement to transform sleep apnea care and improve patient outcomes.</p>
+            <a href="#contact" class="cta-button" style="display: inline-block; margin-right: 1rem;">Get Started</a>
+            <a href="#features" class="cta-button" style="display: inline-block; background: white; color: #1a1a1a; box-shadow: 4px 4px 0 #4ecdc4;">Learn More</a>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">25-30M</span>
+                    <span class="stat-label">Americans Affected</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">30-50%</span>
+                    <span class="stat-label">Drop Treatment</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">$Billions</span>
+                    <span class="stat-label">Lost Annually</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <h2>Platform Features</h2>
+        <p class="section-subtitle">Complete ecosystem for data-driven, value-based sleep apnea care</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile App</h3>
+                <p>Real-time feedback, adherence dashboards, personalized reminders, and educational content that keeps patients engaged.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h3>IoT Devices</h3>
+                <p>CPAP and wearable integration collecting airflow, oxygen saturation, heart rate, and usage data automatically.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>ML Engine</h3>
+                <p>Predictive analytics identifying adherence risks and generating personalized interventions before problems arise.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💼</div>
+                <h3>Provider Portal</h3>
+                <p>Enterprise dashboards for risk stratification, quality metrics, and population-level outcome evaluation.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>HIPAA Secure</h3>
+                <p>Enterprise encryption, role-based access, and comprehensive audit trails ensuring full regulatory compliance.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Value-Based</h3>
+                <p>Aligned with RPM reimbursement models to improve clinical efficiency and reduce avoidable costs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="solution" class="problem-solution">
+        <h2>The Solution</h2>
+        <p class="section-subtitle">Moving from reactive, episodic care to proactive, continuous monitoring</p>
+        
+        <div class="ps-grid">
+            <div class="ps-card">
+                <h3>Current Problems</h3>
+                <ul>
+                    <li>Expensive polysomnography with limited capacity</li>
+                    <li>Minimal post-diagnosis follow-up care</li>
+                    <li>Heavy reliance on patient self-reporting</li>
+                    <li>Delayed interventions hurt outcomes</li>
+                    <li>Poor ROI under value-based models</li>
+                </ul>
+            </div>
+            
+            <div class="ps-card">
+                <h3>SleepWell Fixes This</h3>
+                <ul>
+                    <li>Continuous automated data collection</li>
+                    <li>Proactive ML-powered interventions</li>
+                    <li>Automated coaching and troubleshooting</li>
+                    <li>Data-driven equipment optimization</li>
+                    <li>Improved adherence and sustainability</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="stakeholders" class="stakeholders">
+        <h2>Who Benefits?</h2>
+        <p class="section-subtitle">Value delivery across the entire healthcare ecosystem</p>
+        
+        <div class="stakeholder-grid">
+            <div class="stakeholder-card">
+                <div class="stakeholder-icon">👤</div>
+                <h3>Patients</h3>
+                <p>Real-time feedback, education, support, and improved quality of life through better adherence and outcomes.</p>
+            </div>
+            
+            <div class="stakeholder-card">
+                <div class="stakeholder-icon">⚕️</div>
+                <h3>Providers</h3>
+                <p>Automated workflows, intelligent risk stratification, enhanced efficiency, and better clinical outcomes.</p>
+            </div>
+            
+            <div class="stakeholder-card">
+                <div class="stakeholder-icon">🏥</div>
+                <h3>Health Systems</h3>
+                <p>Scalable RPM programs, new revenue streams, quality improvement, and reduced avoidable costs.</p>
+            </div>
+            
+            <div class="stakeholder-card">
+                <div class="stakeholder-icon">💰</div>
+                <h3>Payers</h3>
+                <p>Reduced downstream utilization, value-based care alignment, and demonstrable cost savings.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="partnerships" class="partnerships">
+        <h2>Strategic Partners</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Collaboration across technology, healthcare, and government for sustainable impact</p>
+        
+        <div class="partnership-grid">
+            <div class="partnership-card">
+                <h3>Medical Devices</h3>
+                <p>CPAP manufacturers and wearable companies for seamless integration and accurate real-time data collection.</p>
+            </div>
+            
+            <div class="partnership-card">
+                <h3>Tech Partners</h3>
+                <p>Cloud computing and AI firms providing scalable infrastructure and advanced machine learning capabilities.</p>
+            </div>
+            
+            <div class="partnership-card">
+                <h3>EHR Integration</h3>
+                <p>Digital health platforms enabling seamless workflows, bidirectional data exchange, and coordinated care.</p>
+            </div>
+            
+            <div class="partnership-card">
+                <h3>Payer Networks</h3>
+                <p>Alignment with value-based care models, cost savings demonstration, and employer wellness programs.</p>
+            </div>
+            
+            <div class="partnership-card">
+                <h3>Government</h3>
+                <p>NIH funding, CMS reimbursement alignment, and FDA regulatory compliance for sustainability.</p>
+            </div>
+            
+            <div class="partnership-card">
+                <h3>Academic</h3>
+                <p>Clinical validation, best-practice development, clinician education, and guideline alignment.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="cta-section">
+        <h2>Ready to Transform Care?</h2>
+        <p>Join leading healthcare organizations delivering intelligent, value-based sleep apnea management.</p>
+        <a href="#" class="cta-button" style="display: inline-block; font-size: 1.1rem; padding: 1rem 2.5rem;">Schedule Demo</a>
+    </section>
+
+    <footer>
+        <p>© 2025 SLEEPWELL PLATFORM</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Graduate Project Mockup - Mobile Technology for Sleep Apnea Management</p>
+    </footer>
+</body>
+</html>
+    
+  </body>
+  
+</html>
